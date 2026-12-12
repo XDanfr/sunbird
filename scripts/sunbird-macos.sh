@@ -149,7 +149,7 @@ if [ -z "$discord" ]; then
             [ -n "$root" ] || continue
             for channel_dir in discord discordcanary discordptb discorddevelopment; do
                for build in "$root/$channel_dir"/phoenix-[0-9]*.[0-9]*.[0-9]*; do
-                  case ${build##*/phoenix-} in *[!0-9.]* | *.*.*.*) continue ;; esac
+                  case ${build##*/phoenix-} in (*[!0-9.]* | *.*.*.*) continue ;; esac
                   printf '%s\n' "$build"/*.app
                done
             done
@@ -250,7 +250,7 @@ case \$discord in
       builds=\${discord%/phoenix-[0-9]*/*}
       rest=\${discord#"\$builds"/phoenix-*/}
       newest=\$(for dir in "\$builds"/phoenix-[0-9]*.[0-9]*.[0-9]*; do
-         case \${dir##*/phoenix-} in *[!0-9.]* | *.*.*.*) continue ;; esac
+         case \${dir##*/phoenix-} in (*[!0-9.]* | *.*.*.*) continue ;; esac
          [ -e "\$dir/\$rest" ] && printf '%s\\n' "\${dir##*/phoenix-}"
       done | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)
       [ -n "\$newest" ] && discord=\$builds/phoenix-\$newest/\$rest
